@@ -4,7 +4,7 @@
 
 FoldLens docks 3,000+ FDA-approved drugs against any protein target using physics-based AutoDock Vina, then deploys Gemma 4 locally to explain *why* each hit binds, flag on-target toxicity risks for the new patient population, and propose a specific bioisosteric modification to decouple the drug's original mechanism from its new use. Everything runs on your machine, no cloud, no API keys, no data leaves your network.
 
-> **Validation:** In a blind screen against the SMN Tudor domain (SMA), FoldLens ranked Risdiplam, an FDA-approved SMA drug, in the top 10 out of 3,053 candidates without being given any disease context.
+> **Validation:** In a blind screen against the SMN Tudor domain (SMA), FoldLens ranked Risdiplam, an FDA-approved SMA drug, in #34 out of 3,053 candidates without being given any disease context.
 
 ---
 
