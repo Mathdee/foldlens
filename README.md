@@ -2,9 +2,9 @@
 
 **AI-powered drug repurposing — Gemma 4 acts as your Lead Medicinal Chemist.**
 
-FoldLens docks 3,000+ FDA-approved drugs against any protein target using physics-based AutoDock Vina, then deploys Gemma 4 locally to explain *why* each hit binds, flag on-target toxicity risks for the new patient population, and propose a specific bioisosteric modification to decouple the drug's original mechanism from its new use. Everything runs on your machine — no cloud, no API keys, no data leaves your network.
+FoldLens docks 3,000+ FDA-approved drugs against any protein target using physics-based AutoDock Vina, then deploys Gemma 4 locally to explain *why* each hit binds, flag on-target toxicity risks for the new patient population, and propose a specific bioisosteric modification to decouple the drug's original mechanism from its new use. Everything runs on your machine, no cloud, no API keys, no data leaves your network.
 
-> **Validation:** In a blind screen against the SMN Tudor domain (SMA), FoldLens ranked Risdiplam — an FDA-approved SMA drug — in the top 10 out of 3,053 candidates without being given any disease context.
+> **Validation:** In a blind screen against the SMN Tudor domain (SMA), FoldLens ranked Risdiplam, an FDA-approved SMA drug, in the top 10 out of 3,053 candidates without being given any disease context.
 
 ---
 
@@ -15,7 +15,7 @@ Install all five prerequisites before running anything else. Each one is require
 ### 1. Python 3.11+
 Download and install from **https://python.org**
 
-> During install, **check "Add Python to PATH"** — this is critical.
+> During install, **check "Add Python to PATH"**, this is critical.
 
 Verify:
 ```
@@ -41,7 +41,7 @@ Download and install Ollama from **https://ollama.com**, then pull the model:
 ollama pull gemma4:latest
 ```
 
-> This downloads ~9 GB. On a slower machine, use `gemma4:2b` (~1.5 GB) instead — then open `backend/services/context_engine.py` and move `"gemma4:2b"` to the top of the `PREFERRED_MODELS` list.
+> This downloads ~9 GB. On a slower machine, use `gemma4:2b` (~1.5 GB) instead, then open `backend/services/context_engine.py` and move `"gemma4:2b"` to the top of the `PREFERRED_MODELS` list.
 
 Make sure Ollama is **running in the background** before starting the backend. On Windows it starts automatically after install. On Mac/Linux run `ollama serve`.
 
@@ -162,9 +162,9 @@ Click **Run Screening**. Results stream live into the leaderboard ranked by bind
 
 ### Step 4 — Generate AI reports
 Click **Generate Reports (Top 3)** to send the top filtered hits to Gemma 4. Each report contains:
-1. **Structural Binding Hypothesis** — why this scaffold fits the target pocket
-2. **On-Target Toxicity Risk** — what the drug's original mechanism does to a patient without the original disease
-3. **Hit-to-Lead Optimization** — a specific bioisosteric modification proposal to decouple the original activity from the new binding
+1. **Structural Binding Hypothesis** : why this scaffold fits the target pocket
+2. **On-Target Toxicity Risk** : what the drug's original mechanism does to a patient without the original disease
+3. **Hit-to-Lead Optimization** : a specific bioisosteric modification proposal to decouple the original activity from the new binding
 
 ### Step 5 — Drill-down safety check
 Click any molecule row to load its 3D docked pose in the Mol* viewer and run a plain-language acute toxicity assessment against any disease you specify.
@@ -221,12 +221,12 @@ The binaries are not on your PATH. Re-check the PATH setup for each tool and res
 The PDB ID may not exist or RCSB may be temporarily unavailable. Try a different PDB ID or wait a moment and retry.
 
 **Gemma 4 takes a long time on the first request**
-Normal — the model is loading into memory. Subsequent requests are faster. Consider running `ollama run gemma4:latest "hello"` once before using the app to warm it up.
+Normal, the model is loading into memory. Subsequent requests are faster. Consider running `ollama run gemma4:latest "hello"` once before using the app to warm it up.
 
 ---
 
 ## Privacy
 
-- No cloud inference — Gemma 4 runs entirely on your local machine via Ollama
-- No telemetry — the only outbound requests are to public biological databases (UniProt, NCBI, ChEMBL) for the target you query
+- No cloud inference, Gemma 4 runs entirely on your local machine via Ollama
+- No telemetry, the only outbound requests are to public biological databases (UniProt, NCBI, ChEMBL) for the target you query
 - Proprietary drug targets and early-stage IP never leave your network
